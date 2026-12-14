@@ -33,16 +33,16 @@ export const PROFILE = {
   languages: ['Arabic (Native)', 'English (Fluent)'],
   contact: {
     email: 'solutionsmoaz@gmail.com',
+    formEndpoint: 'https://formsubmit.co/ajax/solutionsmoaz@gmail.com',
     whatsappDisplay: '+20 102 158 1984',
     whatsappUrl: 'https://wa.me/201021581984',
     linkedinUrl: 'https://www.linkedin.com/in/moaz-awad-649911376',
     githubUrl: 'https://github.com/Moazawad2002',
     fiverrDashboardUrl: 'https://www.fiverr.com/s/VrD0ogx',
     fiverrAutomationUrl: 'https://www.fiverr.com/s/EmrXZg0',
-    portfolioPdfUrl: './assets/downloads/Moaz_Awad_Business_Systems_Portfolio.pdf',
   },
   about: {
-    title: 'Bridging Business Rigor with Practical Technology',
+    title: 'About Me',
     paragraphs: [
       'I am a Business Solutions Developer and Accounting & Information Systems graduate from Egypt-Japan University for Science and Technology (E-JUST, Class of 2025). My background combines financial accounting discipline, business process design, full-stack software development, workflow automation, AI integration, and data analytics.',
       'I build practical systems that solve everyday operational bottlenecks — eliminating phantom inventory, enforcing discount and credit controls, automating repetitive reporting, connecting fragmented business tools, and transforming raw operational records into clear executive insights.',
@@ -54,12 +54,12 @@ export const PROFILE = {
           'Grounded in managerial accounting, double-entry inventory ledgers, receivables aging, margin analysis, and internal controls.',
       },
       {
-        title: 'Full-Stack Business Systems',
+        title: 'Custom Business Systems & Automation',
         description:
-          'Building web ERPs, native Windows desktop applications, and serverless Google Workspace platforms with strict role-based security.',
+          'Building web ERPs, native Windows desktop applications, and automated workflows with strict role-based security.',
       },
       {
-        title: 'Automation, AI & Analytics',
+        title: 'AI & Data Analytics',
         description:
           'Designing n8n workflows, RAG knowledge assistants, Power Query ETL pipelines, and interactive KPI dashboards that cut manual work.',
       },
@@ -67,13 +67,13 @@ export const PROFILE = {
   },
   services: [
     {
-      title: 'Custom Business Systems & ERP',
+      title: 'Custom Business Systems & Automation',
       description:
-        'Web and desktop management systems tailored to real commercial workflows — sales, orders, inventory, branches, and financial controls.',
+        'Web and desktop management systems paired with n8n and cloud workflow automation tailored to real commercial operations — sales, orders, inventory, branches, and approvals.',
       deliverables: [
         'Multi-branch scoping & role-based permissions',
         'Real-time stock reservations & movement ledgers',
-        'Credit limits & automated discount approval gates',
+        'n8n multi-step automation & webhook pipelines',
       ],
     },
     {
@@ -87,16 +87,6 @@ export const PROFILE = {
       ],
     },
     {
-      title: 'Workflow Automation & System Integration',
-      description:
-        'Connecting spreadsheets, databases, messaging apps, email, and PDF generators to remove repetitive manual data entry.',
-      deliverables: [
-        'n8n multi-step automation & webhook pipelines',
-        'Google Apps Script (V8) & Sheets backend systems',
-        'Automated notifications, logging & PDF reporting',
-      ],
-    },
-    {
       title: 'AI Solutions & Knowledge Assistants',
       description:
         'Practical AI workflows grounded in your actual company policies, databases, and operational tools — with zero fabricated figures.',
@@ -107,13 +97,23 @@ export const PROFILE = {
       ],
     },
     {
-      title: 'Data Analytics & Financial Reporting',
+      title: 'Data Analytics & Reporting',
       description:
-        'End-to-end data cleaning, exploratory analysis, and structured financial modeling from general journal to executive statements.',
+        'End-to-end data cleaning, exploratory analysis, and structured financial & operational KPI reporting.',
       deliverables: [
         'Dataset auditing, cleaning & schema standardization',
-        'Integrated GAAP/IFRS accounting & KPI suites',
         'SQL extraction, Pareto 80/20 & DSO aging analysis',
+        'Automated management & PDF reporting pipelines',
+      ],
+    },
+    {
+      title: 'System Integration & Cloud Tools',
+      description:
+        'Connecting spreadsheets, databases, messaging apps, email, and PDF generators to eliminate repetitive manual data entry.',
+      deliverables: [
+        'Google Workspace & Apps Script (V8) integrations',
+        'Telegram, Gmail & REST API workflow connections',
+        'Automated notifications, logging & audit trails',
       ],
     },
     {
@@ -133,12 +133,8 @@ export const PROFILE = {
       items: ['TypeScript', 'JavaScript (ES6+)', 'React 18 / 19', 'Next.js 15', 'Node.js', 'Express.js', 'Tailwind CSS', 'Vite', 'HTML5 & CSS3'],
     },
     {
-      title: 'Business Systems & ERP',
-      items: ['Distribution Management (DMS)', 'Multi-Branch ERP', 'Electron Desktop Apps', 'Odoo ERP', 'Oracle Digital Accounting', 'Double-Entry Ledgers', 'Credit & Discount Controls'],
-    },
-    {
-      title: 'Automation & Integrations',
-      items: ['n8n Workflow Automation', 'Google Apps Script (V8)', 'Google Sheets API', 'Webhooks & REST APIs', 'Telegram & Gmail Automation', 'DocuPotion PDF Generation'],
+      title: 'Custom Business Systems & Automation',
+      items: ['Distribution Management (DMS)', 'Multi-Branch ERP', 'Electron Desktop Apps', 'Odoo ERP', 'Oracle Digital Accounting', 'n8n Workflow Automation', 'Google Apps Script (V8)'],
     },
     {
       title: 'AI & Intelligent Workflows',
@@ -147,6 +143,10 @@ export const PROFILE = {
     {
       title: 'Data Analytics & BI',
       items: ['Microsoft Excel (Advanced)', 'Power Query (M)', 'DAX & Dynamic Arrays', 'Power BI', 'Recharts', 'SQL Data Analysis', 'Python (Data Foundations)', 'Data Cleaning & EDA'],
+    },
+    {
+      title: 'Integrations & Reporting',
+      items: ['Webhooks & REST APIs', 'Google Sheets API', 'Telegram & Gmail Automation', 'DocuPotion PDF Generation', 'Executive KPI Dashboards', 'Receivables Aging & DSO'],
     },
     {
       title: 'Databases & Infrastructure',
@@ -162,40 +162,22 @@ export const PROFILE = {
   },
   experience: [
     {
-      role: 'Business Systems Developer & Consultant',
-      organization: 'Independent / Project-Based',
-      period: '2024 – Present',
-      summary:
-        'Architecting web and desktop ERP systems, executive Excel & React BI dashboards, Google Apps Script engines, and n8n AI automation workflows for distribution, retail, and commercial operations.',
-    },
-    {
-      role: 'Data Analyst Intern',
-      organization: 'Corelia Company',
+      role: 'Financial & Banking Operations Intern',
+      organization: 'Commercial International Bank (CIB)',
       period: 'Internship',
       summary:
-        'Applied SQL queries to extract, filter, and clean structured business datasets for daily reporting and built interactive Power BI dashboards tracking financial and operational KPIs.',
+        'Gained hands-on insights into retail banking operations, corporate financial workflows, and customer service standards. Supported senior accountants in reviewing transaction entries and analyzing customer financial profiles for credit assessment.',
     },
     {
       role: 'Digital Accounting Trainee',
       organization: 'Oracle (via DEPI — Digital Egypt Pioneers Initiative)',
       period: 'Training Program',
       summary:
-        'Completed practical training in Oracle Digital Accounting infrastructure, ledger automation, and mapping accounting cycles onto modern cloud ERP workflows.',
-    },
-    {
-      role: 'Financial & Banking Operations Intern',
-      organization: 'Commercial International Bank (CIB)',
-      period: 'Internship',
-      summary:
-        'Gained hands-on exposure to banking operations, corporate financial workflows, transaction reviews, and customer financial profile analysis.',
+        'Completed comprehensive practical training focused on Oracle Digital Accounting infrastructure and ledger automation. Practiced mapping traditional accounting cycles and cost accounting data onto modern cloud-based ERP systems.',
     },
   ] as ExperienceItem[],
   certifications: [
-    { title: 'IBM Data Engineering Professional Certificate', issuer: 'IBM / Coursera' },
-    { title: 'Oracle Digital Accounting Specialist', issuer: 'DEPI (Digital Egypt Pioneers Initiative)' },
     { title: 'Odoo ERP Diploma Certificate', issuer: 'Odoo' },
-    { title: 'Google Analytics & Digital Marketing Certification', issuer: 'Google' },
-    { title: 'Database Fundamentals Certificate', issuer: 'Corelia Company' },
-    { title: 'Banking Operations & HR L&D Training', issuer: 'CIB Bank' },
+    { title: 'AI Engineer Certificate', issuer: 'Applied AI Engineering & Analytics' },
   ] as CertificationItem[],
 };

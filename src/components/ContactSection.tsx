@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+
+type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
 
   const handleCopyEmail = async () => {
     try {
@@ -26,20 +30,60 @@ export const ContactSection: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors: { name?: string; message?: string } = {};
-    if (!name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!message.trim() || message.trim().length < 10) {
+    if (submitState === 'sending') return;
+
+    const nextErrors: { name?: string; email?: string; message?: string } = {};
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName) nextErrors.name = 'Please enter your name.';
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (!trimmedMessage || trimmedMessage.length < 10) {
       nextErrors.message = 'Please enter a short message (at least 10 characters).';
     }
+
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
-    const body = encodeURIComponent(`Hi Moaz,\n\n${message.trim()}\n\nBest regards,\n${name.trim()}`);
-    window.location.href = `mailto:${PROFILE.contact.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    setSubmitState('sending');
+    try {
+      const response = await fetch(PROFILE.contact.formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          _subject: `New Portfolio Inquiry from ${trimmedName}`,
+          _replyto: trimmedEmail,
+          _honey: honeypot,
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const ok = response.ok && (data.success === true || data.success === 'true');
+
+      if (!ok) {
+        setSubmitState('error');
+        return;
+      }
+
+      setSubmitState('success');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setSubmitState('error');
+    }
   };
 
   return (
@@ -145,24 +189,60 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Contact Form with Real Delivery */}
           <form onSubmit={handleSubmit} noValidate>
+            {/* Honeypot anti-spam field */}
+            <input
+              type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              style={{ display: 'none' }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+
             <div className="form-group">
               <label htmlFor="contact-name" className="form-label">
                 Name
               </label>
               <input
                 id="contact-name"
+                name="name"
                 type="text"
                 className="form-input"
                 placeholder="Your name"
                 value={name}
+                disabled={submitState === 'sending'}
                 onChange={(e) => {
                   setName(e.target.value);
                   if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                  if (submitState !== 'idle') setSubmitState('idle');
                 }}
               />
               {errors.name && <span className="form-error">{errors.name}</span>}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="contact-email" className="form-label">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                className="form-input"
+                placeholder="you@company.com"
+                value={email}
+                disabled={submitState === 'sending'}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                  if (submitState !== 'idle') setSubmitState('idle');
+                }}
+              />
+              {errors.email && <span className="form-error">{errors.email}</span>}
             </div>
 
             <div className="form-group">
@@ -171,26 +251,61 @@ export const ContactSection: React.FC = () => {
               </label>
               <textarea
                 id="contact-message"
+                name="message"
                 className="form-textarea"
                 placeholder="Tell me about your business system, dashboard, or automation goal..."
                 value={message}
+                disabled={submitState === 'sending'}
                 onChange={(e) => {
                   setMessage(e.target.value);
                   if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                  if (submitState !== 'idle') setSubmitState('idle');
                 }}
               />
               {errors.message && <span className="form-error">{errors.message}</span>}
             </div>
 
-            <button type="submit" className="btn-pill-dark" style={{ width: '100%' }}>
-              <Send size={15} />
-              Send Message
+            <button
+              type="submit"
+              className="btn-pill-dark"
+              style={{ width: '100%', opacity: submitState === 'sending' ? 0.7 : 1 }}
+              disabled={submitState === 'sending'}
+            >
+              {submitState === 'sending' ? (
+                <>
+                  <Loader2 size={15} className="spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send size={15} />
+                  Send Message
+                </>
+              )}
             </button>
 
-            {submitted && (
+            {submitState === 'success' && (
               <div className="form-success" role="status">
-                Your email client has been opened with a prefilled draft to{' '}
-                <strong>{PROFILE.contact.email}</strong>. You can also copy the email or message directly on WhatsApp.
+                Message sent successfully. Thank you — I will reply to your email shortly.
+              </div>
+            )}
+
+            {submitState === 'error' && (
+              <div className="form-error-banner" role="alert">
+                Failed to send. Please try again, or reach out directly via{' '}
+                <a href={`mailto:${PROFILE.contact.email}`} style={{ textDecoration: 'underline' }}>
+                  email
+                </a>{' '}
+                or{' '}
+                <a
+                  href={PROFILE.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'underline' }}
+                >
+                  WhatsApp
+                </a>
+                .
               </div>
             )}
           </form>

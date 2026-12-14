@@ -19,6 +19,7 @@ export interface GalleryImage {
   alt: string;
   caption: string;
   category: string;
+  visualType?: 'Actual Screenshot' | 'Illustrative Workflow Diagram';
 }
 
 export interface ProjectFeature {
@@ -66,7 +67,7 @@ export const PROJECTS: ProjectItem[] = [
       'A full-stack Next.js 15 and Supabase business management and AI sales intelligence system built for multi-branch electronics retail operations in Egypt (Smouha Flagship & Sidi Gaber Hub, EGP). Unifies executive KPIs, sales, orders, customer directories, returns, product catalogs, branch inventory, stock movements, suppliers, analytics, an RLS-scoped AI Business Assistant backed by a RAG knowledge base, and granular staff/role administration.',
     category: 'Business Systems',
     categories: ['Business Systems', 'Dashboards', 'AI Solutions', 'Data Analytics'],
-    projectType: 'Full-Stack Web ERP & AI Intelligence',
+    projectType: 'Custom Business Systems & Automation',
     client: 'Madar Electronics (Demo / Portfolio System)',
     technologies: [
       'Next.js 15 (App Router)',
@@ -82,7 +83,7 @@ export const PROJECTS: ProjectItem[] = [
     icon: './assets/images/madar-logo.svg',
     iconText: 'ME',
     thumbnail: './assets/screenshots/madar/01-executive-dashboard.png',
-    thumbnailLabel: 'Genuine Application Screenshot',
+    thumbnailLabel: 'Actual Application Screenshot',
     galleryCategories: [
       'System Overview',
       'Sales & Operations',
@@ -96,78 +97,91 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'Madar Electronics Executive Dashboard',
         caption: 'Executive Dashboard — Consolidated EGP revenue, branch comparison, and live operational diagnostics.',
         category: 'System Overview',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/08-branches-overview.png',
         alt: 'Madar Electronics Branch Management',
         caption: 'Multi-Branch Overview — Smouha Flagship and Sidi Gaber Hub performance, stock, and order throughput.',
         category: 'System Overview',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/02-sales-management.png',
         alt: 'Madar Electronics Sales Management',
         caption: 'Sales Management — Channel breakdown, gross revenue, discounts, and payment mix.',
         category: 'Sales & Operations',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/03-orders-management.png',
         alt: 'Madar Electronics Orders Management',
         caption: 'Orders Management — Searchable order ledger with branch scoping, fulfillment status, and line-item totals.',
         category: 'Sales & Operations',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/04-customers-directory.png',
         alt: 'Madar Electronics Customers Directory',
         caption: 'Customers Directory — Corporate, SME, and retail customer profiles with order count and lifetime spend.',
         category: 'Sales & Operations',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/05-returns-management.png',
         alt: 'Madar Electronics Returns Management',
         caption: 'Returns Management — Return reason tracking, approval statuses, and refund impact monitoring.',
         category: 'Sales & Operations',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/06-products-catalog.png',
         alt: 'Madar Electronics Products Catalog',
         caption: 'Products & Categories — Electronics SKU catalog with unit cost, selling price, and live margin percentages.',
         category: 'Products & Inventory',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/07-inventory-stock.png',
         alt: 'Madar Electronics Branch Inventory and Stock Movements',
         caption: 'Inventory & Stock Movements — Per-branch quantity on hand, reorder alerts, and auditable movement logs.',
         category: 'Products & Inventory',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/09-suppliers-directory.png',
         alt: 'Madar Electronics Suppliers Directory',
         caption: 'Suppliers Directory — Hardware and electronics distributor contacts linked to catalog SKUs.',
         category: 'Products & Inventory',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/10-business-analytics.png',
         alt: 'Madar Electronics Sales and Business Analytics',
         caption: 'Sales & Business Analytics — Category revenue mix, margin tracking, and branch-level performance metrics.',
         category: 'Intelligence & Analytics',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/11-ai-business-assistant.png',
         alt: 'Madar Electronics AI Business Assistant',
         caption: 'AI Business Assistant — RLS-scoped analytical Q&A computing live metrics and actionable restock recommendations.',
         category: 'Intelligence & Analytics',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/12-admin-users-rbac.png',
         alt: 'Madar Electronics User Management and Audit Logs',
         caption: 'Staff & User Administration — Provisioning, branch assignment, active status enforcement, and audit logs.',
         category: 'Administration',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/madar/13-admin-roles-matrix.png',
         alt: 'Madar Electronics Roles and Permissions Matrix',
         caption: 'Granular RBAC Matrix — Module-by-action permission controls across Owner, Manager, Sales, and Inventory roles.',
         category: 'Administration',
+        visualType: 'Actual Screenshot',
       },
     ],
     problem:
@@ -213,14 +227,14 @@ export const PROJECTS: ProjectItem[] = [
       'A production-oriented B2B wholesale distribution management system engineered for high-volume FMCG and food distribution in Egypt. Powered by React, Vite, Tailwind CSS, and Supabase PostgreSQL with Row-Level Security (RLS) to safeguard stock integrity, gross margins, and receivables.',
     category: 'Business Systems',
     categories: ['Business Systems'],
-    projectType: 'Enterprise B2B Web ERP',
+    projectType: 'Custom Business Systems & Automation',
     client: 'Al OFUK Food Distribution (Private Codebase)',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'PostgreSQL', 'Supabase RLS', 'REST API'],
     status: 'Live Staging / Deployed on Vercel',
     icon: './assets/images/al-ofok-logo.jpg',
     iconText: 'AO',
     thumbnail: './assets/images/al-ofok-screenshot.png',
-    thumbnailLabel: 'Genuine Application Screenshot',
+    thumbnailLabel: 'Actual Application Screenshot',
     galleryCategories: ['Overview', 'Sales & Invoicing'],
     gallery: [
       {
@@ -228,12 +242,14 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'Al OFUK Executive Dashboard',
         caption: 'Executive Dashboard — Live gross margins, fleet fulfillment KPIs, and collections ratio.',
         category: 'Overview',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/al-ofok/02-sales-orders-and-invoices.png',
         alt: 'Al OFUK Sales Orders and Invoices',
         caption: 'Sales Orders & Invoicing — Order reservation workflow, credit exposure checks, and discount controls.',
         category: 'Sales & Invoicing',
+        visualType: 'Actual Screenshot',
       },
     ],
     problem:
@@ -283,7 +299,7 @@ export const PROJECTS: ProjectItem[] = [
     icon: './assets/images/al-amal-logo.png',
     iconText: 'AA',
     thumbnail: './assets/screenshots/al-amal/01-ceo-executive-dashboard.png',
-    thumbnailLabel: 'Genuine Application Screenshot',
+    thumbnailLabel: 'Actual Application Screenshot',
     galleryCategories: ['Executive & Roles', 'Commercial & Inventory', 'Profit Analytics'],
     gallery: [
       {
@@ -291,36 +307,42 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'Al Amal CEO Executive Dashboard',
         caption: 'CEO Executive Dashboard — Company-wide revenue, treasury balance, and route performance.',
         category: 'Executive & Roles',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/al-amal/02-rep-route-isolated-dashboard.png',
         alt: 'Al Amal Rep Route Isolated Dashboard',
         caption: 'Field Representative View — Territory-isolated dashboard enforced via PostgreSQL RLS.',
         category: 'Executive & Roles',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/al-amal/03-customers-credit-governance.png',
         alt: 'Al Amal Customers and Credit Governance',
         caption: 'Customers & Credit Governance — Credit limits, outstanding balances, and collection statuses.',
         category: 'Commercial & Inventory',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/al-amal/04-products-inventory-catalog.png',
         alt: 'Al Amal Products and Inventory Catalog',
         caption: 'Central Warehouse & Batch Expiry — Live inventory levels and FEFO expiration alerts.',
         category: 'Commercial & Inventory',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/al-amal/05-sales-invoicing-management.png',
         alt: 'Al Amal Sales Invoicing Management',
         caption: 'Sales & Invoicing — Fast order entry, invoice tracking, and payment reconciliation.',
         category: 'Commercial & Inventory',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/al-amal/06-reports-and-profit-analytics.png',
         alt: 'Al Amal Reports and Profit Analytics',
         caption: 'Reports & Profit Analytics — Margin tracking, OPEX breakdown, and cash treasury summaries.',
         category: 'Profit Analytics',
+        visualType: 'Actual Screenshot',
       },
     ],
     problem:
@@ -370,7 +392,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Completed & Interactive Demo Live (Simulated Demo Backend)',
     iconText: 'EM',
     thumbnail: './assets/screenshots/egypt-erp/01-multi-branch-executive-console.svg',
-    thumbnailLabel: 'System Architecture & Console Visual',
+    thumbnailLabel: 'Illustrative Architecture & Console Visual',
     galleryCategories: ['Architecture & Console'],
     gallery: [
       {
@@ -378,12 +400,14 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'Enterprise Multi-Branch Executive Console',
         caption: 'Multi-Branch Executive Console — Consolidated Cairo, Alexandria, and Mansoura KPIs and P&L comparison.',
         category: 'Architecture & Console',
+        visualType: 'Illustrative Workflow Diagram',
       },
       {
         src: './assets/screenshots/egypt-erp/02-system-architecture-topology.svg',
         alt: 'Enterprise Multi-Branch System Architecture',
         caption: 'System Architecture Topology — Server-side branch scoping, Express/Prisma API, and PostgreSQL 16 NUMERIC precision.',
         category: 'Architecture & Console',
+        visualType: 'Illustrative Workflow Diagram',
       },
     ],
     problem:
@@ -418,6 +442,66 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
+    id: 'al-amal-gas-dms',
+    slug: 'google-apps-script-dms',
+    title: 'Google Apps Script Distribution Management System',
+    shortDescription:
+      'Zero-infrastructure cloud ERP running on Google Workspace, turning Google Sheets into an auditable relational database with concurrency locks.',
+    fullDescription:
+      'A modular serverless distribution management system engineered on Google Apps Script (V8) and Google Sheets API. Built for SMEs seeking structured financial governance, sequential document numbering, role authentication, and audit trails without recurring SaaS or server hosting costs.',
+    category: 'Business Systems',
+    categories: ['Business Systems'],
+    projectType: 'Serverless Cloud DMS (Google Workspace)',
+    client: 'Al Amal Distribution (Personal / Serverless Architecture)',
+    technologies: ['Google Apps Script (V8)', 'Google Sheets API', 'JavaScript', 'HTML Service', 'LockService'],
+    status: 'Completed Codebase (Demo Deployment Architecture Prepared)',
+    icon: './assets/images/al-amal-logo.png',
+    iconText: 'GS',
+    thumbnail: './assets/screenshots/dms/01-gas-engine-architecture.svg',
+    thumbnailLabel: 'Illustrative System Architecture Diagram',
+    galleryCategories: ['Architecture & Schema'],
+    gallery: [
+      {
+        src: './assets/screenshots/dms/01-gas-engine-architecture.svg',
+        alt: 'Google Apps Script Engine Architecture',
+        caption: 'Modular Backend Architecture — Separation across Config.gs, Auth.gs, Database.gs, Users.gs, Utils.gs, and Audit.gs.',
+        category: 'Architecture & Schema',
+        visualType: 'Illustrative Workflow Diagram',
+      },
+      {
+        src: './assets/screenshots/dms/02-relational-sheets-schema.svg',
+        alt: 'Relational Google Sheets Schema',
+        caption: 'Relational Sheets Schema — Normalized tables, sequential codes (INV, PO, RCP, RET), and immutable audit logs.',
+        category: 'Architecture & Schema',
+        visualType: 'Illustrative Workflow Diagram',
+      },
+    ],
+    problem:
+      'Small and medium distributors often cannot justify costly ERP subscriptions or dedicated cloud servers, yet still require multi-user controls, sequential invoicing, and auditability.',
+    solution:
+      'Architected a clean modular Google Apps Script backend with session-based auth, LockService concurrency protection preventing simultaneous write collisions, automated sequential numbering, a 5% discount ceiling, and immutable audit logging.',
+    keyFeatures: [
+      {
+        title: 'Modular .gs Backend Architecture',
+        description: 'Clean separation across Config.gs, Auth.gs, Database.gs, Users.gs, Utils.gs, and Audit.gs.',
+      },
+      {
+        title: 'Multi-User Concurrency Locking',
+        description: 'Uses Google Apps Script LockService to prevent row overwrites under concurrent use.',
+      },
+      {
+        title: 'Automated Sequential Document IDs & Audit Trail',
+        description: 'Generates standardized INV, PO, RCP, and RET codes while logging every financial change.',
+      },
+    ],
+    results: [
+      'Complete modular Apps Script codebase published on GitHub with zero server hosting overhead.',
+      'Isolated demo spreadsheet architecture prepared for future public /exec deployment.',
+    ],
+    githubUrl: 'https://github.com/Moazawad2002/al-amal-dms',
+    featured: false,
+  },
+  {
     id: 'premium-sales-intelligence',
     slug: 'premium-sales-intelligence-excel',
     title: 'Premium Sales Intelligence Dashboard — Excel BI',
@@ -433,7 +517,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Completed & Verified',
     iconText: 'BI',
     thumbnail: './assets/screenshots/excel/01-executive-dashboard-overview.png',
-    thumbnailLabel: 'Genuine Excel Workbook Screenshot',
+    thumbnailLabel: 'Actual Excel Workbook Screenshot',
     galleryCategories: ['Interactive Preview', 'Executive Overview', 'Analytics & Slicers'],
     gallery: [
       {
@@ -441,30 +525,35 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'Premium Sales Intelligence Interactive Slicer Preview',
         caption: 'Live Workbook Interaction — Dynamic multi-slicer filtering updating KPIs and charts in real time.',
         category: 'Interactive Preview',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/excel/01-executive-dashboard-overview.png',
         alt: 'Excel Executive Dashboard Overview',
         caption: 'Executive Overview — Top-line revenue, gross margin, net profit, and branch performance indicators.',
         category: 'Executive Overview',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/excel/02-kpi-summary-insights.png',
         alt: 'Excel KPI Summary Insights',
         caption: 'KPI Summary & Margin Decomposition — Automated comparison across product categories and sales reps.',
         category: 'Executive Overview',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/excel/03-analytical-charts-suite.png',
         alt: 'Excel Analytical Charts Suite',
         caption: 'Analytical Charts Suite — Pareto 80/20 concentration, monthly trend lines, and receivables aging.',
         category: 'Analytics & Slicers',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/excel/04-slicer-drilldown-state.png',
         alt: 'Excel Slicer Drilldown State',
         caption: 'Multi-Dimensional Slicer Drilldown — Instant slice by region, representative, and product line.',
         category: 'Analytics & Slicers',
+        visualType: 'Actual Screenshot',
       },
     ],
     problem:
@@ -516,7 +605,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Completed & Live Demo Deployed',
     iconText: 'SE',
     thumbnail: './assets/screenshots/sales-executive/02-executive-performance-overview.png',
-    thumbnailLabel: 'Genuine Application Screenshot',
+    thumbnailLabel: 'Actual Application Screenshot',
     galleryCategories: ['Overview & Personas', 'Branch & Trend Analytics'],
     gallery: [
       {
@@ -524,24 +613,28 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'Sales Executive Dashboard Multi-Branch Personas',
         caption: 'Role & Branch Persona Switcher — Toggle between executive and regional branch perspectives.',
         category: 'Overview & Personas',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/sales-executive/02-executive-performance-overview.png',
         alt: 'Sales Executive Performance Overview',
         caption: 'Executive Performance Overview — Target attainment, cash collection ratio, and commission eligibility.',
         category: 'Overview & Personas',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/sales-executive/03-branch-profitability-leaderboard.png',
         alt: 'Branch Profitability Leaderboard',
         caption: 'Branch Profitability & Rep Leaderboard — Objective ranking across Cairo, Alexandria, and Mansoura.',
         category: 'Branch & Trend Analytics',
+        visualType: 'Actual Screenshot',
       },
       {
         src: './assets/screenshots/sales-executive/04-monthly-trend-regional-share.png',
         alt: 'Monthly Trend and Regional Share',
         caption: 'Monthly Trend & Regional Revenue Share — Visualizes revenue pacing and regional mix.',
         category: 'Branch & Trend Analytics',
+        visualType: 'Actual Screenshot',
       },
     ],
     problem:
@@ -580,7 +673,7 @@ export const PROJECTS: ProjectItem[] = [
       'A complete Retrieval-Augmented Generation (RAG) workflow engineered in n8n ("Nexa Solutions RAG Assistant") with two automated pipelines: (1) Document Ingestion from Google Drive across 5 corporate policy PDFs (HR, Expense, IT Guidelines, Training, and Vacation Policies) chunked and embedded into Supabase Vector Store via Google Gemini Embeddings; and (2) an interactive Form-triggered AI Agent powered by OpenRouter LLM retrieving grounded policy answers.',
     category: 'AI Solutions',
     categories: ['AI Solutions', 'Automation'],
-    projectType: 'n8n RAG AI Automation',
+    projectType: 'Custom Business Systems & Automation',
     client: 'Internal / Applied AI Automation Project',
     technologies: [
       'n8n',
@@ -592,15 +685,16 @@ export const PROJECTS: ProjectItem[] = [
     ],
     status: 'Completed & Tested (13 Successful Executions Verified)',
     iconText: 'RG',
-    thumbnail: './assets/screenshots/automation/rag-knowledge-assistant.svg',
-    thumbnailLabel: 'Verified n8n Workflow Diagram',
+    thumbnail: './assets/screenshots/automation/rag-knowledge-assistant.png',
+    thumbnailLabel: 'Illustrative Workflow Diagram',
     galleryCategories: ['Workflow Architecture'],
     gallery: [
       {
-        src: './assets/screenshots/automation/rag-knowledge-assistant.svg',
-        alt: 'Company Knowledge Assistant RAG Architecture',
-        caption: 'Verified 14-Node n8n RAG Pipeline — Google Drive PDF ingestion + Supabase pgvector semantic retrieval.',
+        src: './assets/screenshots/automation/rag-knowledge-assistant.png',
+        alt: 'Company Knowledge Assistant RAG Illustrative Workflow Diagram',
+        caption: 'Illustrative Workflow Diagram (Based on Verified 14-Node n8n Export) — Google Drive PDF ingestion + Supabase pgvector semantic retrieval.',
         category: 'Workflow Architecture',
+        visualType: 'Illustrative Workflow Diagram',
       },
     ],
     problem:
@@ -641,7 +735,7 @@ export const PROJECTS: ProjectItem[] = [
       'A conversational AI business operations workflow built in n8n that receives operational requests via Telegram, reasons over live connected tools using an MCP (Model Context Protocol) Client and OpenRouter LLM, structures outputs via custom JavaScript nodes, logs operational records to Google Sheets, and replies automatically in Telegram.',
     category: 'AI Solutions',
     categories: ['AI Solutions', 'Automation'],
-    projectType: 'n8n Conversational AI Agent',
+    projectType: 'Custom Business Systems & Automation',
     client: 'Internal / Applied AI Automation Project',
     technologies: [
       'n8n',
@@ -654,15 +748,23 @@ export const PROJECTS: ProjectItem[] = [
     ],
     status: 'Completed & Tested (8 Successful Executions Verified)',
     iconText: 'AI',
-    thumbnail: './assets/screenshots/automation/ai-business-ops-assistant.svg',
-    thumbnailLabel: 'Verified n8n Workflow Diagram',
-    galleryCategories: ['Workflow Architecture'],
+    thumbnail: './assets/screenshots/automation/ai-business-ops-assistant.png',
+    thumbnailLabel: 'Illustrative Workflow Diagram',
+    galleryCategories: ['Workflow Diagram', 'Actual n8n Screenshot'],
     gallery: [
       {
-        src: './assets/screenshots/automation/ai-business-ops-assistant.svg',
-        alt: 'AI Business Operations Assistant Workflow Diagram',
-        caption: 'Verified 8-Node n8n Agent — Telegram Trigger, AI Agent + MCP Client, Google Sheets logging, and automated reply.',
-        category: 'Workflow Architecture',
+        src: './assets/screenshots/automation/ai-business-ops-assistant.png',
+        alt: 'AI Business Operations Assistant Illustrative Workflow Diagram',
+        caption: 'Illustrative Workflow Diagram (Based on Verified 8-Node n8n Export) — Telegram Trigger, AI Agent + MCP Client, Google Sheets logging, and automated reply.',
+        category: 'Workflow Diagram',
+        visualType: 'Illustrative Workflow Diagram',
+      },
+      {
+        src: './assets/screenshots/automation/n8n-telegram-trigger-actual.png',
+        alt: 'Actual n8n Telegram Trigger Node Screenshot',
+        caption: 'Actual n8n Screenshot — Telegram Trigger node configuration capturing incoming operational messages.',
+        category: 'Actual n8n Screenshot',
+        visualType: 'Actual Screenshot',
       },
     ],
     problem:
@@ -698,7 +800,7 @@ export const PROJECTS: ProjectItem[] = [
       'An end-to-end 16-node n8n customer feedback intelligence pipeline ("GYM Customer Feedback Intelligence"). Ingests branch customer ratings via Webhook, validates payloads in JavaScript, routes valid/invalid records, deduplicates entries in Google Sheets, runs an OpenRouter AI Agent with a Structured Output Parser, merges branch data, notifies management via Gmail, and generates formatted PDF reports via DocuPotion.',
     category: 'Automation',
     categories: ['Automation', 'AI Solutions', 'Data Analytics'],
-    projectType: 'n8n Multi-Step Automation & AI Reporting',
+    projectType: 'Custom Business Systems & Automation',
     client: 'Applied Automation Project (Exported n8n Workflow)',
     technologies: [
       'n8n',
@@ -712,15 +814,16 @@ export const PROJECTS: ProjectItem[] = [
     ],
     status: 'Completed Workflow Export (Tested in n8n Builder)',
     iconText: 'CF',
-    thumbnail: './assets/screenshots/automation/gym-feedback-intelligence.svg',
-    thumbnailLabel: 'Verified n8n Workflow Diagram',
+    thumbnail: './assets/screenshots/automation/gym-feedback-intelligence.png',
+    thumbnailLabel: 'Illustrative Workflow Diagram',
     galleryCategories: ['Workflow Architecture'],
     gallery: [
       {
-        src: './assets/screenshots/automation/gym-feedback-intelligence.svg',
-        alt: 'Customer Feedback Intelligence Workflow Diagram',
-        caption: 'Verified 16-Node n8n Pipeline — Webhook validation, AI structured extraction, Gmail alert, and DocuPotion PDF report.',
+        src: './assets/screenshots/automation/gym-feedback-intelligence.png',
+        alt: 'Customer Feedback Intelligence Illustrative Workflow Diagram',
+        caption: 'Illustrative Workflow Diagram (Based on Verified 16-Node n8n JSON Export) — Webhook validation, AI structured extraction, Gmail alert, and DocuPotion PDF report.',
         category: 'Workflow Architecture',
+        visualType: 'Illustrative Workflow Diagram',
       },
     ],
     problem:
@@ -747,112 +850,55 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
   },
   {
-    id: 'al-amal-gas-dms',
-    slug: 'google-apps-script-dms',
-    title: 'Google Apps Script Distribution Management System',
+    id: 'fiverr-automation',
+    slug: 'fiverr-automation',
+    title: 'Fiverr Automation — Custom Cloud & Workflow Solutions',
     shortDescription:
-      'Zero-infrastructure cloud ERP running on Google Workspace, turning Google Sheets into an auditable relational database with concurrency locks.',
+      'Structured client automation service delivering custom Google Sheets workflows, Apps Script backends, sequential invoicing, approval gates, and automated email/PDF triggers.',
     fullDescription:
-      'A modular serverless distribution management system engineered on Google Apps Script (V8) and Google Sheets API. Built for SMEs seeking structured financial governance, sequential document numbering, role authentication, and audit trails without recurring SaaS or server hosting costs.',
+      'An active commercial automation service offered on Fiverr providing businesses with tailored Google Workspace and cloud workflow automations. Covers three documented engagement tiers: targeted script automations (email alerts, sequential IDs, data validation), multi-sheet relational workflows with lock-safe writes and automated PDF invoicing, and complete serverless role-based engines with approval gates and audit logs.',
     category: 'Automation',
-    categories: ['Automation', 'Business Systems'],
-    projectType: 'Serverless Cloud DMS (Google Workspace)',
-    client: 'Al Amal Distribution (Personal / Serverless Architecture)',
-    technologies: ['Google Apps Script (V8)', 'Google Sheets API', 'JavaScript', 'HTML Service', 'LockService'],
-    status: 'Completed Codebase (Demo Deployment Architecture Prepared)',
-    icon: './assets/images/al-amal-logo.png',
-    iconText: 'GS',
-    thumbnail: './assets/screenshots/dms/01-gas-engine-architecture.svg',
-    thumbnailLabel: 'System Architecture Diagram',
-    galleryCategories: ['Architecture & Schema'],
-    gallery: [
-      {
-        src: './assets/screenshots/dms/01-gas-engine-architecture.svg',
-        alt: 'Google Apps Script Engine Architecture',
-        caption: 'Modular Backend Architecture — Separation across Config.gs, Auth.gs, Database.gs, Users.gs, Utils.gs, and Audit.gs.',
-        category: 'Architecture & Schema',
-      },
-      {
-        src: './assets/screenshots/dms/02-relational-sheets-schema.svg',
-        alt: 'Relational Google Sheets Schema',
-        caption: 'Relational Sheets Schema — Normalized tables, sequential codes (INV, PO, RCP, RET), and immutable audit logs.',
-        category: 'Architecture & Schema',
-      },
-    ],
-    problem:
-      'Small and medium distributors often cannot justify costly ERP subscriptions or dedicated cloud servers, yet still require multi-user controls, sequential invoicing, and auditability.',
-    solution:
-      'Architected a clean modular Google Apps Script backend with session-based auth, LockService concurrency protection preventing simultaneous write collisions, automated sequential numbering, a 5% discount ceiling, and immutable audit logging.',
-    keyFeatures: [
-      {
-        title: 'Modular .gs Backend Architecture',
-        description: 'Clean separation across Config.gs, Auth.gs, Database.gs, Users.gs, Utils.gs, and Audit.gs.',
-      },
-      {
-        title: 'Multi-User Concurrency Locking',
-        description: 'Uses Google Apps Script LockService to prevent row overwrites under concurrent use.',
-      },
-      {
-        title: 'Automated Sequential Document IDs & Audit Trail',
-        description: 'Generates standardized INV, PO, RCP, and RET codes while logging every financial change.',
-      },
-    ],
-    results: [
-      'Complete modular Apps Script codebase published on GitHub with zero server hosting overhead.',
-      'Isolated demo spreadsheet architecture prepared for future public /exec deployment.',
-    ],
-    githubUrl: 'https://github.com/Moazawad2002/al-amal-dms',
-    featured: false,
-  },
-  {
-    id: 'smart-accounting-suite',
-    slug: 'smart-business-accounting-suite',
-    title: 'Smart Business Full Accounting & Financial Reporting Suite',
-    shortDescription:
-      'Integrated 8-sheet Excel accounting & financial reporting model linking Chart of Accounts and General Journal directly to Financial Statements and KPIs.',
-    fullDescription:
-      'A comprehensive, formula-driven Microsoft Excel accounting and financial reporting workbook designed for small and medium businesses. Connects 8 structured sheets — Chart of Accounts, General Journal, General Ledger, Trial Balance, Income Statement, Balance Sheet, Cash Flow Statement, and Financial KPIs — eliminating manual statement assembly.',
-    category: 'Data Analytics',
-    categories: ['Data Analytics', 'Business Systems'],
-    projectType: 'Financial Modeling & Accounting Analytics',
-    client: 'Personal / Financial Systems Deliverable',
-    technologies: ['Microsoft Excel', 'Financial Modeling', 'GAAP / IFRS Statements', 'Double-Entry Formulas', 'KPI Analytics'],
-    status: 'Completed Workbook',
+    categories: ['Automation'],
+    projectType: 'Custom Business Systems & Automation',
+    client: 'Fiverr Commercial Service Offering',
+    technologies: ['Google Apps Script (V8)', 'Google Sheets API', 'JavaScript', 'LockService', 'Automated PDF & Email Triggers'],
+    status: 'Active Fiverr Service',
     iconText: 'FA',
-    thumbnail: './assets/screenshots/analytics/accounting-suite-architecture.svg',
-    thumbnailLabel: 'Workbook Architecture Overview',
-    galleryCategories: ['Model Architecture'],
+    thumbnail: './assets/screenshots/automation/fiverr-automation-workflow.png',
+    thumbnailLabel: 'Illustrative Architecture Diagram',
+    galleryCategories: ['Workflow Architecture'],
     gallery: [
       {
-        src: './assets/screenshots/analytics/accounting-suite-architecture.svg',
-        alt: 'Smart Business Full Accounting Suite Architecture',
-        caption: '8-Sheet Integrated Accounting Pipeline — From Chart of Accounts & Journal Entries to Automated Financial Statements & KPIs.',
-        category: 'Model Architecture',
+        src: './assets/screenshots/automation/fiverr-automation-workflow.png',
+        alt: 'Fiverr Automation Illustrative Workflow Architecture',
+        caption: 'Illustrative Architecture Diagram — Triggered script automation, relational Google Sheets workflows, approval gates, and audit logging.',
+        category: 'Workflow Architecture',
+        visualType: 'Illustrative Workflow Diagram',
       },
     ],
     problem:
-      'SMEs maintaining separate bookkeeping sheets frequently encounter unbalanced trial balances, formula errors when compiling monthly P&L and Balance Sheets, and delayed visibility into liquidity ratios.',
+      'Small and medium businesses lose hours each week to manual spreadsheet entry, inconsistent invoice numbering, accidental multi-user overwrites, and missing email/PDF notifications.',
     solution:
-      'Structured an end-to-end 8-sheet double-entry Excel accounting model where journal postings automatically flow into the General Ledger, verify equality in the Trial Balance, and dynamically populate the Income Statement, Balance Sheet, Cash Flow Statement, and Financial KPI dashboard.',
+      'Delivers custom-built Google Apps Script and cloud workflow automations tailored to each client’s exact operational tables — automating sequential document IDs, PDF invoice generation, email alerts, approval rules, and concurrency-safe writes without monthly SaaS fees.',
     keyFeatures: [
       {
-        title: 'Structured Chart of Accounts & General Journal',
-        description: 'Enforces disciplined double-entry debit/credit recording across standardized GL codes.',
+        title: 'Script Automation & Triggers',
+        description: 'Automated email notifications, sequential ID generation (e.g., INV-001), and structured input validation.',
       },
       {
-        title: 'Automated Trial Balance & Ledger Posting',
-        description: 'Aggregates account balances automatically and validates debit/credit equality.',
+        title: 'Multi-Sheet Relational Workflows',
+        description: 'Connected Orders, Products, and Customers sheets with custom menu bars, lock-safe writes, and automated PDF invoicing.',
       },
       {
-        title: 'Three Integrated Financial Statements + KPIs',
-        description: 'Dynamically generates Income Statement, Balance Sheet, Cash Flow Statement, and core financial ratios.',
+        title: 'Role Access, Approval Gates & Audit Logs',
+        description: 'Separates Manager vs. Field views, enforces discount/credit rules, and records tamper-evident audit trails.',
       },
     ],
     results: [
-      'Complete 8-sheet commercial workbook verified locally; custom versions tailored to client chart of accounts available on request.',
+      'Live Fiverr service listing active and available for custom client engagements.',
     ],
-    demoUrl: 'https://www.fiverr.com/s/VrD0ogx',
-    demoLabel: 'Request Custom Financial Model',
+    demoUrl: 'https://www.fiverr.com/s/EmrXZg0',
+    demoLabel: 'View Fiverr Automation Service',
     featured: false,
   },
   {
@@ -870,15 +916,16 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Microsoft Excel', 'Data Cleaning', 'Exploratory Data Analysis (EDA)', 'KPI Modeling', 'SQL & Python Foundations'],
     status: 'Completed Analytical Workbooks',
     iconText: 'DA',
-    thumbnail: './assets/screenshots/analytics/business-kpi-data-cleaning.svg',
-    thumbnailLabel: 'Analytical Workflow Overview',
+    thumbnail: './assets/screenshots/analytics/business-kpi-data-cleaning.png',
+    thumbnailLabel: 'Illustrative Analytical Overview',
     galleryCategories: ['Methodology & Structure'],
     gallery: [
       {
-        src: './assets/screenshots/analytics/business-kpi-data-cleaning.svg',
+        src: './assets/screenshots/analytics/business-kpi-data-cleaning.png',
         alt: 'Multi-Domain KPI and Data Cleaning Workflow',
-        caption: 'Data Cleaning & Multi-Department KPI Framework — Hospital dataset standardization + Sales, Finance, and Marketing KPIs.',
+        caption: 'Illustrative Overview — Hospital dataset standardization workflow + Sales, Finance, Marketing, and Sales EDA KPI framework.',
         category: 'Methodology & Structure',
+        visualType: 'Illustrative Workflow Diagram',
       },
     ],
     problem:

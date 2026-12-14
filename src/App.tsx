@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, FileText, Globe, MapPin } from 'lucide-react';
+import { ArrowRight, Award, Check, Globe, MapPin } from 'lucide-react';
 import { PROFILE } from './data/profile';
 import {
   getProjectBySlug,
@@ -94,15 +94,6 @@ export const App: React.FC = () => {
                   <Globe size={15} />
                   {PROFILE.languages.join(' • ')}
                 </span>
-                <a
-                  href={PROFILE.contact.portfolioPdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-meta-link"
-                >
-                  <FileText size={15} />
-                  Portfolio PDF
-                </a>
               </div>
             </div>
           </section>
@@ -114,7 +105,7 @@ export const App: React.FC = () => {
                 <div>
                   <h2 className="section-title">My works</h2>
                   <p className="section-lead">
-                    Real business systems, interactive dashboards, n8n workflow automations, AI solutions, and data analytics case studies.
+                    Custom business systems &amp; automation, interactive dashboards, AI solutions, and data analytics case studies.
                   </p>
                 </div>
               </div>
@@ -186,15 +177,15 @@ export const App: React.FC = () => {
           {/* About Section */}
           <section id="about" className="section section-divider">
             <div className="container">
-              <div className="section-header">
+              <div className="section-header" style={{ marginBottom: 20 }}>
                 <div>
                   <h2 className="section-title">{PROFILE.about.title}</h2>
                 </div>
               </div>
 
-              <div className="grid-2" style={{ marginBottom: 24 }}>
-                {PROFILE.about.paragraphs.map((para) => (
-                  <p key={para.slice(0, 24)} className="card-text" style={{ fontSize: 15.5 }}>
+              <div className="about-bio-stack">
+                {PROFILE.about.paragraphs.map((para, idx) => (
+                  <p key={idx} className="about-bio-paragraph">
                     {para}
                   </p>
                 ))}
@@ -271,12 +262,12 @@ export const App: React.FC = () => {
             </div>
           </section>
 
-          {/* Experience, Education & Certifications */}
+          {/* Experience, Education & Certificates */}
           <section id="background" className="section section-divider">
             <div className="container">
               <div className="section-header">
                 <div>
-                  <h2 className="section-title">Background &amp; Credentials</h2>
+                  <h2 className="section-title">Experience &amp; Credentials</h2>
                 </div>
               </div>
 
@@ -308,19 +299,22 @@ export const App: React.FC = () => {
                 </div>
 
                 <div className="card">
-                  <div className="meta-label" style={{ marginBottom: 10 }}>
-                    Verified Certifications
+                  <div className="meta-label" style={{ marginBottom: 14 }}>
+                    Certificates
                   </div>
-                  <ul className="check-list" style={{ marginTop: 0 }}>
+                  <div className="cert-list">
                     {PROFILE.certifications.map((cert) => (
-                      <li key={cert.title}>
-                        <Check size={15} style={{ flexShrink: 0, marginTop: 3, color: '#111111' }} />
-                        <span>
-                          <strong>{cert.title}</strong> — {cert.issuer}
-                        </span>
-                      </li>
+                      <div key={cert.title} className="cert-item">
+                        <div className="cert-icon-box" aria-hidden="true">
+                          <Award size={18} />
+                        </div>
+                        <div>
+                          <div className="cert-title">{cert.title}</div>
+                          <div className="cert-issuer">{cert.issuer}</div>
+                        </div>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               </div>
             </div>

@@ -236,7 +236,10 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack })
                     <img src={img.src} alt={img.alt} loading="lazy" />
                   </div>
                   <div className="gallery-caption">
-                    <div className="gallery-cat-label">{img.category}</div>
+                    <div className="gallery-cat-label">
+                      {img.category}
+                      {img.visualType ? ` • ${img.visualType}` : ''}
+                    </div>
                     <p className="gallery-caption-text">{img.caption}</p>
                   </div>
                 </button>
