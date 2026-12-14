@@ -3,6 +3,8 @@
 Thumbs.db
 *.tmp
 
-# Local testing
+# Local testing & dependencies
+node_modules/
+dist/
 edge-temp-profile/
 *.log
