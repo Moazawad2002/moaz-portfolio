@@ -442,66 +442,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'al-amal-gas-dms',
-    slug: 'google-apps-script-dms',
-    title: 'Google Apps Script Distribution Management System',
-    shortDescription:
-      'Zero-infrastructure cloud ERP running on Google Workspace, turning Google Sheets into an auditable relational database with concurrency locks.',
-    fullDescription:
-      'A modular serverless distribution management system engineered on Google Apps Script (V8) and Google Sheets API. Built for SMEs seeking structured financial governance, sequential document numbering, role authentication, and audit trails without recurring SaaS or server hosting costs.',
-    category: 'Business Systems',
-    categories: ['Business Systems'],
-    projectType: 'Serverless Cloud DMS (Google Workspace)',
-    client: 'Al Amal Distribution (Personal / Serverless Architecture)',
-    technologies: ['Google Apps Script (V8)', 'Google Sheets API', 'JavaScript', 'HTML Service', 'LockService'],
-    status: 'Completed Codebase (Demo Deployment Architecture Prepared)',
-    icon: './assets/images/al-amal-logo.png',
-    iconText: 'GS',
-    thumbnail: './assets/screenshots/dms/01-gas-engine-architecture.svg',
-    thumbnailLabel: 'Illustrative System Architecture Diagram',
-    galleryCategories: ['Architecture & Schema'],
-    gallery: [
-      {
-        src: './assets/screenshots/dms/01-gas-engine-architecture.svg',
-        alt: 'Google Apps Script Engine Architecture',
-        caption: 'Modular Backend Architecture — Separation across Config.gs, Auth.gs, Database.gs, Users.gs, Utils.gs, and Audit.gs.',
-        category: 'Architecture & Schema',
-        visualType: 'Illustrative Workflow Diagram',
-      },
-      {
-        src: './assets/screenshots/dms/02-relational-sheets-schema.svg',
-        alt: 'Relational Google Sheets Schema',
-        caption: 'Relational Sheets Schema — Normalized tables, sequential codes (INV, PO, RCP, RET), and immutable audit logs.',
-        category: 'Architecture & Schema',
-        visualType: 'Illustrative Workflow Diagram',
-      },
-    ],
-    problem:
-      'Small and medium distributors often cannot justify costly ERP subscriptions or dedicated cloud servers, yet still require multi-user controls, sequential invoicing, and auditability.',
-    solution:
-      'Architected a clean modular Google Apps Script backend with session-based auth, LockService concurrency protection preventing simultaneous write collisions, automated sequential numbering, a 5% discount ceiling, and immutable audit logging.',
-    keyFeatures: [
-      {
-        title: 'Modular .gs Backend Architecture',
-        description: 'Clean separation across Config.gs, Auth.gs, Database.gs, Users.gs, Utils.gs, and Audit.gs.',
-      },
-      {
-        title: 'Multi-User Concurrency Locking',
-        description: 'Uses Google Apps Script LockService to prevent row overwrites under concurrent use.',
-      },
-      {
-        title: 'Automated Sequential Document IDs & Audit Trail',
-        description: 'Generates standardized INV, PO, RCP, and RET codes while logging every financial change.',
-      },
-    ],
-    results: [
-      'Complete modular Apps Script codebase published on GitHub with zero server hosting overhead.',
-      'Isolated demo spreadsheet architecture prepared for future public /exec deployment.',
-    ],
-    githubUrl: 'https://github.com/Moazawad2002/al-amal-dms',
-    featured: false,
-  },
-  {
     id: 'premium-sales-intelligence',
     slug: 'premium-sales-intelligence-excel',
     title: 'Premium Sales Intelligence Dashboard — Excel BI',
