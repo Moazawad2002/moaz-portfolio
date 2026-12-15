@@ -10,6 +10,7 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { id: 'works', label: 'Works' },
+  { id: 'websites', label: 'Websites' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Skills' },

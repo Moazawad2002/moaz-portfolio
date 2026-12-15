@@ -1,4 +1,5 @@
 export type PortfolioCategory =
+  | 'Websites'
   | 'Business Systems'
   | 'Dashboards'
   | 'Automation'
@@ -7,6 +8,7 @@ export type PortfolioCategory =
 
 export const PORTFOLIO_FILTERS: readonly ('All' | PortfolioCategory)[] = [
   'All',
+  'Websites',
   'Business Systems',
   'Dashboards',
   'Automation',
@@ -57,6 +59,119 @@ export interface ProjectItem {
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'medad-print-studio',
+    slug: 'medad-print-studio',
+    title: 'Medad Studio — Premium Printing & Advertising Website',
+    shortDescription:
+      'Arabic-first RTL digital print studio website featuring a 3D hero showcase, Bento services grid, interactive CMYK price estimator with WhatsApp order builder, 12-item quality explorer, and scroll-driven digital press simulator.',
+    fullDescription:
+      'A complete, mobile-first React + TypeScript + Tailwind CSS + Framer Motion website crafted as a showcase for a modern printing and advertising studio (Medad Studio / مِداد استوديو). Designed with an editorial paper-and-ink aesthetic and strategic CMYK accents, it transforms printing quotations into an interactive print order builder with real-time bulk discount calculation, structured Arabic WhatsApp order generation, a 12-sample Print Quality Explorer with zoomable lightbox, and a signature interactive CMYK Digital Press simulator.',
+    category: 'Websites',
+    categories: ['Websites'],
+    projectType: 'Interactive Business Website & Conversion Engine',
+    client: 'Medad Print Studio (Fictional Showcase Brand)',
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Vite 6',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Lucide Icons',
+      'Arabic RTL Design',
+      'WhatsApp Order Builder',
+    ],
+    status: 'Live Interactive Demo',
+    icon: './assets/images/medad-logo.svg',
+    iconText: 'MS',
+    thumbnail: './assets/screenshots/medad-print-studio/01-hero-desktop.png',
+    thumbnailLabel: 'Actual Website Screenshot',
+    galleryCategories: [
+      'Hero & Services',
+      'Price Estimator',
+      'Portfolio & Press',
+      'Mobile Experience',
+    ],
+    gallery: [
+      {
+        src: './assets/screenshots/medad-print-studio/01-hero-desktop.png',
+        alt: 'Medad Studio Arabic RTL Hero Section with 3D print showcase',
+        caption: 'Split-layout Arabic RTL hero with interactive 3D floating print showcase and CMYK accents.',
+        category: 'Hero & Services',
+        visualType: 'Actual Screenshot',
+      },
+      {
+        src: './assets/screenshots/medad-print-studio/02-services-bento.png',
+        alt: 'Interactive Bento Grid for 8 printing and advertising services',
+        caption: '8 printing and advertising services in a responsive Bento grid with expandable details modals.',
+        category: 'Hero & Services',
+        visualType: 'Actual Screenshot',
+      },
+      {
+        src: './assets/screenshots/medad-print-studio/03-price-estimator.png',
+        alt: 'Smart Print Price Estimator and WhatsApp Order Builder',
+        caption: 'Interactive Print Order Builder with live bulk discounts, finish preview, and structured Arabic WhatsApp message generator.',
+        category: 'Price Estimator',
+        visualType: 'Actual Screenshot',
+      },
+      {
+        src: './assets/screenshots/medad-print-studio/04-portfolio-gallery.png',
+        alt: '12-Item Print Quality Explorer Portfolio Gallery',
+        caption: 'Filterable 12-item demo portfolio with Print Quality Explorer overlay and zoomable fullscreen lightbox.',
+        category: 'Portfolio & Press',
+        visualType: 'Actual Screenshot',
+      },
+      {
+        src: './assets/screenshots/medad-print-studio/05-digital-press-journey.png',
+        alt: 'Interactive CMYK Digital Printing Machine Journey Section',
+        caption: 'Signature "From Idea to Print" section featuring an interactive scroll-and-tap CMYK Digital Press simulator.',
+        category: 'Portfolio & Press',
+        visualType: 'Actual Screenshot',
+      },
+      {
+        src: './assets/screenshots/medad-print-studio/06-mobile-hero-390.png',
+        alt: 'Mobile-first responsive layout at 390px viewport',
+        caption: 'Verified mobile-first experience tested across 320px to 1440px with zero horizontal overflow and sticky WhatsApp/Quote actions.',
+        category: 'Mobile Experience',
+        visualType: 'Actual Screenshot',
+      },
+    ],
+    problem:
+      'Most local printing and advertising businesses rely on static brochure websites or slow back-and-forth messaging just to quote basic print specifications, failing to communicate tactile print quality or convert mobile visitors.',
+    solution:
+      'Designed and built an editorial Arabic-first RTL web experience with a centralized configuration architecture, interactive service previews, a real-time Print Order Builder that generates structured WhatsApp quotations, and a signature CMYK digital press visual.',
+    keyFeatures: [
+      {
+        title: 'Smart Price Estimator & WhatsApp Order Builder',
+        description:
+          'Configurable central pricing matrix across 8 products, materials, sizes, print sides, finishes, and automatic bulk discount tiers with instant structured Arabic WhatsApp handoff.',
+      },
+      {
+        title: 'Interactive Bento Services & Details Modal',
+        description:
+          '8 distinct printing services with realistic studio mockups, subtle 3D tilt, expandable options/finishing panels, and one-click pre-fill into the estimator.',
+      },
+      {
+        title: 'Print Quality Explorer & Zoom Lightbox',
+        description:
+          '12 clearly labeled demo mockups with smooth category filtering, material/finishing inspection overlays, and close-up fullscreen zoom.',
+      },
+      {
+        title: 'Interactive CMYK Digital Press Simulator',
+        description:
+          'Scroll-driven and tap-controllable CMYK color-separation press showing a blank sheet transforming layer by layer into a calibrated print.',
+      },
+    ],
+    results: [
+      'Verified across 8 viewport widths (320px, 360px, 375px, 390px, 430px, 768px, 1024px, 1440px) with zero horizontal overflow.',
+      '100% centralized config architecture enabling rapid rebranding (brand name, contact info, services, pricing, and portfolio) from one config folder.',
+      'Full interactive live demo deployed directly inside this portfolio with mobile-first touch UX and accessibility support.',
+    ],
+    demoUrl: './demos/medad-print-studio/index.html',
+    demoLabel: 'Open Live Website',
+    ctaNote: 'Click "Open Live Website" to explore the interactive Arabic RTL printing studio demo.',
+    featured: true,
+  },
   {
     id: 'madar-electronics',
     slug: 'madar-electronics',

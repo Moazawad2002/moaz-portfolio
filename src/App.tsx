@@ -109,7 +109,7 @@ export const App: React.FC = () => {
                 <div>
                   <h2 className="section-title">My works</h2>
                   <p className="section-lead">
-                    Custom Business Systems &amp; Automation, interactive dashboards, AI solutions, and data analytics case studies.
+                    Custom Business Systems &amp; Automation, interactive websites, dashboards, AI solutions, and data analytics case studies.
                   </p>
                 </div>
               </div>
@@ -173,6 +173,81 @@ export const App: React.FC = () => {
                       </div>
                     </div>
                   </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Websites Section */}
+          <section id="websites" className="section section-divider">
+            <div className="container">
+              <div className="section-header" style={{ marginBottom: 20 }}>
+                <div>
+                  <h2 className="section-title">Websites</h2>
+                  <p className="section-lead">
+                    Conversion-focused, mobile-first business websites and interactive digital experiences ready for live preview.
+                  </p>
+                </div>
+              </div>
+
+              <div className="projects-grid">
+                {PROJECTS.filter((p) => p.categories.includes('Websites')).map((project) => (
+                  <div key={`web-${project.id}`} className="project-card" style={{ cursor: 'default' }}>
+                    <button
+                      type="button"
+                      onClick={() => navigateToProject(project.slug)}
+                      style={{
+                        border: 'none',
+                        background: 'transparent',
+                        padding: 0,
+                        textAlign: 'left',
+                        width: '100%',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <div className="project-preview">
+                        <img
+                          src={project.thumbnail}
+                          alt={project.title}
+                          loading="lazy"
+                        />
+                      </div>
+                    </button>
+                    <div className="project-card-body">
+                      <div className="project-card-head">
+                        <div className="project-icon-badge">
+                          {project.icon ? (
+                            <img src={project.icon} alt="" aria-hidden="true" />
+                          ) : (
+                            <span>{project.iconText}</span>
+                          )}
+                        </div>
+                        <h3 className="project-card-title">{project.title}</h3>
+                      </div>
+                      <p className="project-card-desc">{project.shortDescription}</p>
+                      <div className="project-card-footer" style={{ gap: 8, flexWrap: 'wrap' }}>
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-pill-dark"
+                            style={{ fontSize: 12, padding: '7px 14px', textDecoration: 'none' }}
+                          >
+                            {project.demoLabel || 'Open Live Website'}
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => navigateToProject(project.slug)}
+                          className="category-chip"
+                          style={{ cursor: 'pointer', border: '1px solid #e5e7eb', background: '#fff' }}
+                        >
+                          View Case Study →
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
