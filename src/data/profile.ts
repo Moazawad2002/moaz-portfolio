@@ -33,7 +33,7 @@ export const PROFILE = {
     githubUrl: 'https://github.com/Moazawad2002',
     fiverrDashboardUrl: 'https://www.fiverr.com/s/VrD0ogx',
     fiverrCustomSystemsLabel: 'Fiverr – Custom Business Systems & Automation',
-    fiverrCustomSystemsUrl: '', // Set verified Fiverr URL here when available
+    fiverrCustomSystemsUrl: 'https://www.fiverr.com/s/EmrXZg0',
   },
   about: {
     title: 'About Me',
