@@ -167,7 +167,7 @@ export const PROJECTS: ProjectItem[] = [
       '100% centralized config architecture enabling rapid rebranding (brand name, contact info, services, pricing, and portfolio) from one config folder.',
       'Full interactive live demo deployed directly inside this portfolio with mobile-first touch UX and accessibility support.',
     ],
-    demoUrl: './demos/medad-print-studio/index.html',
+    demoUrl: 'https://medad-print-studio.vercel.app',
     demoLabel: 'Open Live Website',
     ctaNote: 'Click "Open Live Website" to explore the interactive Arabic RTL printing studio demo.',
     featured: true,
