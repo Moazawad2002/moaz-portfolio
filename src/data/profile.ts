@@ -9,13 +9,6 @@ export interface ServiceItem {
   deliverables: string[];
 }
 
-export interface ExperienceItem {
-  role: string;
-  organization: string;
-  period: string;
-  summary: string;
-}
-
 export interface CertificationItem {
   title: string;
   issuer: string;
@@ -39,7 +32,8 @@ export const PROFILE = {
     linkedinUrl: 'https://www.linkedin.com/in/moaz-awad-649911376',
     githubUrl: 'https://github.com/Moazawad2002',
     fiverrDashboardUrl: 'https://www.fiverr.com/s/VrD0ogx',
-    fiverrAutomationUrl: 'https://www.fiverr.com/s/EmrXZg0',
+    fiverrCustomSystemsLabel: 'Fiverr – Custom Business Systems & Automation',
+    fiverrCustomSystemsUrl: '', // Set verified Fiverr URL here when available
   },
   about: {
     title: 'About Me',
@@ -160,22 +154,6 @@ export const PROFILE = {
     coursework:
       'Financial & Managerial Accounting, Management Information Systems (MIS), Database Management Systems, Corporate Finance, Business Intelligence.',
   },
-  experience: [
-    {
-      role: 'Financial & Banking Operations Intern',
-      organization: 'Commercial International Bank (CIB)',
-      period: 'Internship',
-      summary:
-        'Gained hands-on insights into retail banking operations, corporate financial workflows, and customer service standards. Supported senior accountants in reviewing transaction entries and analyzing customer financial profiles for credit assessment.',
-    },
-    {
-      role: 'Digital Accounting Trainee',
-      organization: 'Oracle (via DEPI — Digital Egypt Pioneers Initiative)',
-      period: 'Training Program',
-      summary:
-        'Completed comprehensive practical training focused on Oracle Digital Accounting infrastructure and ledger automation. Practiced mapping traditional accounting cycles and cost accounting data onto modern cloud-based ERP systems.',
-    },
-  ] as ExperienceItem[],
   certifications: [
     { title: 'Odoo ERP Diploma Certificate', issuer: 'Odoo' },
     { title: 'AI Engineer Certificate', issuer: 'Applied AI Engineering & Analytics' },

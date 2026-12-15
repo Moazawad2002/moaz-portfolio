@@ -790,58 +790,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
   },
   {
-    id: 'fiverr-automation',
-    slug: 'fiverr-automation',
-    title: 'Fiverr Automation — Custom Cloud & Workflow Solutions',
-    shortDescription:
-      'Structured client automation service delivering custom Google Sheets workflows, Apps Script backends, sequential invoicing, approval gates, and automated email/PDF triggers.',
-    fullDescription:
-      'An active commercial automation service offered on Fiverr providing businesses with tailored Google Workspace and cloud workflow automations. Covers three documented engagement tiers: targeted script automations (email alerts, sequential IDs, data validation), multi-sheet relational workflows with lock-safe writes and automated PDF invoicing, and complete serverless role-based engines with approval gates and audit logs.',
-    category: 'Automation',
-    categories: ['Automation'],
-    projectType: 'Custom Business Systems & Automation',
-    client: 'Fiverr Commercial Service Offering',
-    technologies: ['Google Apps Script (V8)', 'Google Sheets API', 'JavaScript', 'LockService', 'Automated PDF & Email Triggers'],
-    status: 'Active Fiverr Service',
-    iconText: 'FA',
-    thumbnail: './assets/screenshots/automation/fiverr-automation-workflow.png',
-    thumbnailLabel: 'Illustrative Architecture Diagram',
-    galleryCategories: ['Workflow Architecture'],
-    gallery: [
-      {
-        src: './assets/screenshots/automation/fiverr-automation-workflow.png',
-        alt: 'Fiverr Automation Illustrative Workflow Architecture',
-        caption: 'Illustrative Architecture Diagram — Triggered script automation, relational Google Sheets workflows, approval gates, and audit logging.',
-        category: 'Workflow Architecture',
-        visualType: 'Illustrative Workflow Diagram',
-      },
-    ],
-    problem:
-      'Small and medium businesses lose hours each week to manual spreadsheet entry, inconsistent invoice numbering, accidental multi-user overwrites, and missing email/PDF notifications.',
-    solution:
-      'Delivers custom-built Google Apps Script and cloud workflow automations tailored to each client’s exact operational tables — automating sequential document IDs, PDF invoice generation, email alerts, approval rules, and concurrency-safe writes without monthly SaaS fees.',
-    keyFeatures: [
-      {
-        title: 'Script Automation & Triggers',
-        description: 'Automated email notifications, sequential ID generation (e.g., INV-001), and structured input validation.',
-      },
-      {
-        title: 'Multi-Sheet Relational Workflows',
-        description: 'Connected Orders, Products, and Customers sheets with custom menu bars, lock-safe writes, and automated PDF invoicing.',
-      },
-      {
-        title: 'Role Access, Approval Gates & Audit Logs',
-        description: 'Separates Manager vs. Field views, enforces discount/credit rules, and records tamper-evident audit trails.',
-      },
-    ],
-    results: [
-      'Live Fiverr service listing active and available for custom client engagements.',
-    ],
-    demoUrl: 'https://www.fiverr.com/s/EmrXZg0',
-    demoLabel: 'View Fiverr Automation Service',
-    featured: false,
-  },
-  {
     id: 'multi-domain-kpi-analytics',
     slug: 'multi-domain-kpi-and-data-cleaning',
     title: 'Multi-Domain Business KPI & Data Cleaning Analytics',

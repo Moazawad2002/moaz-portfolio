@@ -100,24 +100,20 @@ export const ContactSection: React.FC = () => {
 
         <div className="contact-wrapper">
           {/* Left Column: Direct Contact Info */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="contact-info-stack">
             <div className="contact-item-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-                <Mail size={18} style={{ flexShrink: 0, color: '#111111' }} />
-                <div style={{ minWidth: 0 }}>
-                  <div className="meta-label" style={{ marginBottom: 2 }}>Email</div>
-                  <a
-                    href={`mailto:${PROFILE.contact.email}`}
-                    style={{ fontSize: 15, fontWeight: 600, wordBreak: 'break-all' }}
-                  >
+              <div className="contact-item-main">
+                <Mail size={18} className="contact-item-icon" />
+                <div className="contact-item-text">
+                  <div className="meta-label">Email</div>
+                  <a href={`mailto:${PROFILE.contact.email}`} className="contact-item-value">
                     {PROFILE.contact.email}
                   </a>
                 </div>
               </div>
               <button
                 type="button"
-                className="btn-pill-outline"
-                style={{ padding: '7px 14px', fontSize: 13 }}
+                className="btn-pill-outline contact-copy-btn"
                 onClick={handleCopyEmail}
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -129,39 +125,37 @@ export const ContactSection: React.FC = () => {
               href={PROFILE.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-item-card"
-              style={{ transition: 'border-color 0.2s ease' }}
+              className="contact-item-card contact-item-link"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <MessageCircle size={18} style={{ flexShrink: 0, color: '#111111' }} />
-                <div>
-                  <div className="meta-label" style={{ marginBottom: 2 }}>WhatsApp</div>
-                  <div style={{ fontSize: 15, fontWeight: 600 }}>{PROFILE.contact.whatsappDisplay}</div>
+              <div className="contact-item-main">
+                <MessageCircle size={18} className="contact-item-icon" />
+                <div className="contact-item-text">
+                  <div className="meta-label">WhatsApp</div>
+                  <div className="contact-item-value">{PROFILE.contact.whatsappDisplay}</div>
                 </div>
               </div>
-              <ArrowUpRight size={16} color="#6B7280" />
+              <ArrowUpRight size={16} color="#6B7280" className="shrink-0" />
             </a>
 
             <a
               href={PROFILE.contact.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-item-card"
+              className="contact-item-card contact-item-link"
             >
-              <div>
-                <div className="meta-label" style={{ marginBottom: 2 }}>LinkedIn</div>
-                <div style={{ fontSize: 15, fontWeight: 600 }}>linkedin.com/in/moaz-awad-649911376</div>
+              <div className="contact-item-text">
+                <div className="meta-label">LinkedIn</div>
+                <div className="contact-item-value">linkedin.com/in/moaz-awad-649911376</div>
               </div>
-              <ArrowUpRight size={16} color="#6B7280" />
+              <ArrowUpRight size={16} color="#6B7280" className="shrink-0" />
             </a>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6 }}>
+            <div className="contact-social-pills">
               <a
                 href={PROFILE.contact.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill-outline"
-                style={{ fontSize: 13, padding: '8px 16px' }}
+                className="btn-pill-outline contact-social-pill"
               >
                 GitHub
                 <ArrowUpRight size={14} />
@@ -170,28 +164,31 @@ export const ContactSection: React.FC = () => {
                 href={PROFILE.contact.fiverrDashboardUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill-outline"
-                style={{ fontSize: 13, padding: '8px 16px' }}
+                className="btn-pill-outline contact-social-pill"
               >
                 Fiverr — Dashboards
                 <ArrowUpRight size={14} />
               </a>
-              <a
-                href={PROFILE.contact.fiverrAutomationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-pill-outline"
-                style={{ fontSize: 13, padding: '8px 16px' }}
-              >
-                Fiverr — Automation
-                <ArrowUpRight size={14} />
-              </a>
+              {PROFILE.contact.fiverrCustomSystemsUrl ? (
+                <a
+                  href={PROFILE.contact.fiverrCustomSystemsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-pill-outline contact-social-pill"
+                >
+                  {PROFILE.contact.fiverrCustomSystemsLabel}
+                  <ArrowUpRight size={14} />
+                </a>
+              ) : (
+                <span className="service-status-pill">
+                  {PROFILE.contact.fiverrCustomSystemsLabel}
+                </span>
+              )}
             </div>
           </div>
 
           {/* Right Column: Contact Form with Real Delivery */}
-          <form onSubmit={handleSubmit} noValidate>
-            {/* Honeypot anti-spam field */}
+          <form onSubmit={handleSubmit} noValidate className="contact-form">
             <input
               type="text"
               name="_honey"
@@ -211,6 +208,8 @@ export const ContactSection: React.FC = () => {
                 id="contact-name"
                 name="name"
                 type="text"
+                autoComplete="name"
+                enterKeyHint="next"
                 className="form-input"
                 placeholder="Your name"
                 value={name}
@@ -232,6 +231,9 @@ export const ContactSection: React.FC = () => {
                 id="contact-email"
                 name="email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
+                enterKeyHint="next"
                 className="form-input"
                 placeholder="you@company.com"
                 value={email}
@@ -252,6 +254,7 @@ export const ContactSection: React.FC = () => {
               <textarea
                 id="contact-message"
                 name="message"
+                enterKeyHint="send"
                 className="form-textarea"
                 placeholder="Tell me about your business system, dashboard, or automation goal..."
                 value={message}
@@ -267,18 +270,17 @@ export const ContactSection: React.FC = () => {
 
             <button
               type="submit"
-              className="btn-pill-dark"
-              style={{ width: '100%', opacity: submitState === 'sending' ? 0.7 : 1 }}
+              className="btn-pill-dark contact-submit-btn"
               disabled={submitState === 'sending'}
             >
               {submitState === 'sending' ? (
                 <>
-                  <Loader2 size={15} className="spin" />
+                  <Loader2 size={16} className="spin" />
                   Sending...
                 </>
               ) : (
                 <>
-                  <Send size={15} />
+                  <Send size={16} />
                   Send Message
                 </>
               )}

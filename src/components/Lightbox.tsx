@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryImage } from '../data/projects';
 
@@ -16,6 +16,7 @@ export const Lightbox: React.FC<LightboxProps> = ({
   onChangeIndex,
 }) => {
   const image = images[currentIndex];
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -33,6 +34,21 @@ export const Lightbox: React.FC<LightboxProps> = ({
 
   if (!image) return null;
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || images.length <= 1) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) onChangeIndex((currentIndex + 1) % images.length);
+      else onChangeIndex((currentIndex - 1 + images.length) % images.length);
+    }
+    touchStartX.current = null;
+  };
+
   return (
     <div
       className="lightbox-backdrop"
@@ -45,16 +61,15 @@ export const Lightbox: React.FC<LightboxProps> = ({
     >
       <div className="lightbox-content">
         <div className="lightbox-toolbar">
-          <div>
+          <div className="lightbox-meta">
             <span className="category-chip">{image.category}</span>
-            <span style={{ marginLeft: 10, fontSize: 13, color: '#6B7280' }}>
+            <span className="lightbox-counter">
               {currentIndex + 1} / {images.length}
             </span>
           </div>
           <button
             type="button"
-            className="btn-pill-outline"
-            style={{ padding: '6px 12px' }}
+            className="btn-pill-outline lightbox-close-btn"
             onClick={onClose}
             aria-label="Close preview"
           >
@@ -63,18 +78,21 @@ export const Lightbox: React.FC<LightboxProps> = ({
           </button>
         </div>
 
-        <div className="lightbox-img-stage">
+        <div
+          className="lightbox-img-stage"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <img src={image.src} alt={image.alt} />
         </div>
 
         <div className="lightbox-footer">
-          <p style={{ fontSize: 14, color: '#374151', flex: 1 }}>{image.caption}</p>
+          <p className="lightbox-caption">{image.caption}</p>
           {images.length > 1 && (
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div className="lightbox-nav-btns">
               <button
                 type="button"
                 className="btn-pill-outline"
-                style={{ padding: '7px 14px' }}
                 onClick={() => onChangeIndex((currentIndex - 1 + images.length) % images.length)}
                 aria-label="Previous screenshot"
               >
@@ -84,7 +102,6 @@ export const Lightbox: React.FC<LightboxProps> = ({
               <button
                 type="button"
                 className="btn-pill-dark"
-                style={{ padding: '7px 14px' }}
                 onClick={() => onChangeIndex((currentIndex + 1) % images.length)}
                 aria-label="Next screenshot"
               >

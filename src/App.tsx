@@ -53,26 +53,30 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToContact = () => {
+  const navigateToSection = (sectionId: string) => {
     if (activeProject) {
       window.location.hash = '#/';
       setActiveSlug(null);
       setTimeout(() => {
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
     } else {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Navbar onGoHome={navigateHome} onContactClick={scrollToContact} />
+    <div className="app-shell">
+      <Navbar
+        onGoHome={navigateHome}
+        onNavigateSection={navigateToSection}
+        onContactClick={() => navigateToSection('contact')}
+      />
 
       {activeProject ? (
         <ProjectDetail project={activeProject} onBack={navigateHome} />
       ) : (
-        <main style={{ flex: 1 }}>
+        <main className="main-content">
           {/* Hero Section */}
           <section className="hero">
             <div className="container">
@@ -99,13 +103,13 @@ export const App: React.FC = () => {
           </section>
 
           {/* My Works — Interactive Portfolio */}
-          <section id="works" className="section" style={{ paddingTop: 12 }}>
+          <section id="works" className="section section-works">
             <div className="container">
               <div className="section-header" style={{ marginBottom: 20 }}>
                 <div>
                   <h2 className="section-title">My works</h2>
                   <p className="section-lead">
-                    Custom business systems &amp; automation, interactive dashboards, AI solutions, and data analytics case studies.
+                    Custom Business Systems &amp; Automation, interactive dashboards, AI solutions, and data analytics case studies.
                   </p>
                 </div>
               </div>
@@ -262,28 +266,13 @@ export const App: React.FC = () => {
             </div>
           </section>
 
-          {/* Experience, Education & Certificates */}
-          <section id="background" className="section section-divider">
+          {/* Education & Certificates */}
+          <section id="credentials" className="section section-divider">
             <div className="container">
               <div className="section-header">
                 <div>
-                  <h2 className="section-title">Experience &amp; Credentials</h2>
+                  <h2 className="section-title">Education &amp; Certificates</h2>
                 </div>
-              </div>
-
-              <div className="grid-2" style={{ marginBottom: 24 }}>
-                {PROFILE.experience.map((exp) => (
-                  <div key={`${exp.role}-${exp.organization}`} className="card">
-                    <div className="meta-label" style={{ marginBottom: 6 }}>
-                      {exp.period}
-                    </div>
-                    <h3 className="card-title">{exp.role}</h3>
-                    <p style={{ fontSize: 14, fontWeight: 600, color: '#374151', marginBottom: 8 }}>
-                      {exp.organization}
-                    </p>
-                    <p className="card-text">{exp.summary}</p>
-                  </div>
-                ))}
               </div>
 
               <div className="grid-2">
